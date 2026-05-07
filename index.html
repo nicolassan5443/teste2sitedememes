@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPERIMENTS MEMES BRASIL 🇧🇷</title>
+    <style>
+        :root {
+            --bg-page: #FFFFEE;
+            --bg-post: #F0E0D6;
+            --bg-form: #D6DAF0;
+            --border-post: #D9BFB7;
+            --text-red: #AF0A0F;
+            --text-blue: #0F0C5D;
+            --green-btn: #28a745;
+        }
+
+        body { background-color: var(--bg-page); color: #800000; font-family: "Courier New", monospace; margin: 0; padding: 0; overflow-x: hidden; }
+        .screen { display: none; padding: 20px; }
+        .active { display: block; }
+
+        /* MARCA D'ÁGUA FUNDADOR */
+        #watermark-founder {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            z-index: 9999;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 5px;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        #watermark-founder img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--text-red);
+            object-fit: cover;
+        }
+        #watermark-founder p {
+            margin: 0;
+            font-size: 0.65em;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* HEADER */
+        .header-main { display: flex; align-items: center; justify-content: center; gap: 15px; padding: 10px; border-bottom: 2px solid var(--text-red); background: #fff; }
+        .lain-gif { width: 50px; height: 50px; border: 1px solid #000; }
+        .site-title { color: var(--text-red); font-size: 1.4em; font-weight: bold; text-align: center; }
+
+        /* SIDEBARS */
+        #friends-sidebar { position: fixed; left: 5px; top: 80px; width: 130px; background: #fff; border: 1px solid #000; padding: 5px; font-size: 0.75em; z-index: 100; }
+        .friend-item { display: flex; align-items: center; gap: 5px; padding: 3px; cursor: pointer; border-bottom: 1px solid #eee; }
+        .friend-item img { width: 20px; height: 20px; border-radius: 50%; }
+
+        /* POSTS */
+        .post { background: var(--bg-post); border: 1px solid var(--border-post); margin: 15px auto; max-width: 500px; padding: 12px; }
+        .author-name { color: var(--text-blue); font-weight: bold; cursor: pointer; text-decoration: underline; font-size: 0.9em; }
+        video, img { width: 100%; display: block; max-height: 400px; margin: 8px 0; border: 1px solid #000; }
+        
+        .interaction-bar { display: flex; gap: 8px; margin-top: 8px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 8px; }
+        .btn-int { cursor: pointer; background: #eee; border: 1px solid #999; padding: 2px 6px; font-size: 0.75em; }
+        
+        /* COMENTÁRIOS ESTILO 4CHAN/IFUNNY */
+        .comment-section { margin-top: 8px; background: #f0e0d6; border: 1px solid #d9bfb7; padding: 10px; font-size: 0.8em; }
+        .comment-item { background: #d6daf0; border: 1px solid #b0b5d0; padding: 8px; margin-bottom: 5px; text-align: left; }
+        .comment-item b { color: #af0a0f; }
+        .comment-img { max-width: 150px; display: block; margin-top: 5px; border: 1px solid #000; }
+        .comment-input-area { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; border-top: 1px solid #ccc; padding-top: 5px; }
+
+        /* PERFIL MINI */
+        #user-mini-profile { text-align: center; padding: 10px; background: var(--bg-post); border: 1px solid var(--text-blue); width: fit-content; margin: 20px auto; min-width: 180px; }
+        #u-pfp { width: 45px; height: 45px; border: 1px solid #000; object-fit: cover; }
+        
+        .card { background: #fff; border: 2px solid var(--text-red); max-width: 450px; margin: 10px auto; padding: 15px; text-align: center; }
+        .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; padding: 15px; }
+        .board-card { background: var(--bg-post); border: 1px solid #000; padding: 8px; cursor: pointer; font-weight: bold; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+
+    <!-- MARCA DA ÁGUA FUNDADOR -->
+    <div id="watermark-founder">
+        <img src="MALINA.jfif" alt="Fundador">
+        <p>NICOLAS_SAN</p>
+        <p style="font-size: 0.5em; opacity: 0.8;">esse maninho aqui é o fundador do site</p>
+    </div>
+
+    <div id="friends-sidebar"><strong>AMIGOS</strong><div id="friends-list-ui"></div></div>
+    
+    <!-- REGRAS -->
+    <div id="screen-rules" class="screen active">
+        <div class="card">
+            <h2 style="color:var(--text-red)">✨ BEM VINDO!!! ✨</h2>
+            <pre style="text-align:left; font-size: 0.75em; white-space: pre-wrap; background: #f0f0f0; padding: 8px;">
+✅ BRIGAS ✅ BAGUNCINHA ✅ OPINIÃO ✅ AMIZADE
+🚫 GORE 🚫 PORNOGRAFIA 🚫 SATANISMO 🚫 NAZISMO 🚫 MILITÂNCIA 🚫 GÍRIAS MODINHA
+            </pre>
+            <video src="eiei.mp4" autoplay loop muted width="80"></video>
+            <button onclick="showScreen('screen-age')" style="background:#90ee90; width:100%; padding:10px; font-weight:bold; margin-top:10px">ACEITAR</button>
+            <button onclick="location.href='https://google.com'" style="background:#ffcccb; width:100%; margin-top:5px; border:none">RECUSAR</button>
+        </div>
+    </div>
+
+    <!-- IDADE COM TRAVA -->
+    <div id="screen-age" class="screen">
+        <div class="card">
+            <h3>QUAL SUA IDADE?</h3>
+            <input type="number" id="age-input" style="width:60px; padding: 5px;">
+            <p id="age-error" style="display:none; color:red; font-weight:bold; margin-top: 10px;">que pena você não tem idade suficiente cai fora!!</p>
+            <div id="age-btns">
+                <button onclick="checkAge()" style="margin-top: 10px; padding: 5px 15px;">PRÓXIMO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETUP -->
+    <div id="screen-setup" class="screen">
+        <div class="card">
+            <h3>PERFIL</h3>
+            <select id="gender-input" style="width:80%; padding:5px">
+                <option>Homem</option><option>Mulher</option><option>Tchola</option><option>Transformer</option><option>Alien</option>
+            </select><br>
+            <input type="text" id="name-input" placeholder="Apelido" style="width:75%; margin:10px 0; padding:5px;"><br>
+            <input type="file" id="pfp-input" accept="image/*"><br><br>
+            <button onclick="finalizeProfile()" style="padding:10px; width:80%">ENTRAR</button>
+        </div>
+    </div>
+
+    <!-- SITE PRINCIPAL -->
+    <div id="main-site" class="screen">
+        <div class="header-main">
+            <img src="lain.gif" class="lain-gif">
+            <div class="site-title">EXPERIMENTS MEMES BRASIL 🇧🇷</div>
+            <img src="lain.gif" class="lain-gif">
+        </div>
+        <div class="board-grid" id="boards-container"></div>
+        <div id="user-mini-profile">
+            <img id="u-pfp">
+            <div id="u-name"></div>
+            <div id="u-likes">Likes: 0</div>
+        </div>
+    </div>
+
+    <!-- FÓRUM -->
+    <div id="forum-view" class="screen">
+        <button onclick="showScreen('main-site')"> [ VOLTAR ] </button>
+        <h2 id="b-title" style="text-align:center"></h2>
+        <div class="card">
+            <textarea id="p-text" placeholder="Postar algo..." style="width:95%; height:40px"></textarea>
+            <input type="file" id="p-file" accept="image/*,video/*">
+            <button id="btn-postar" onclick="createPost()" style="width:100%; padding:8px; margin-top:5px; background:var(--bg-form)">POSTAR</button>
+        </div>
+        <div id="feed"></div>
+    </div>
+
+    <script>
+        const BOARDS = ['Historias', 'Memes', 'Videos', 'Anime', 'Jogos', 'Artes', 'Teorias', 'Terror', 'Filmes', 'Musica', 'Futebol', 'Esportes', 'Cultura', 'Estudos', 'Desabafo', 'Amizade'];
+        let user = { name: "", pfp: "", likes: 0, friends: [], gender: "" };
+        let db;
+        let currentBoard = "";
+
+        const request = indexedDB.open("ExpDB_FinalV4", 1);
+        request.onupgradeneeded = e => { e.target.result.createObjectStore("posts", { keyPath: "id", autoIncrement: true }); };
+        request.onsuccess = e => db = e.target.result;
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function checkAge() {
+            let age = document.getElementById('age-input').value;
+            if(age < 15) {
+                document.getElementById('age-error').style.display = 'block';
+                document.getElementById('age-btns').style.display = 'none';
+            } else { showScreen('screen-setup'); }
+        }
+
+        function finalizeProfile() {
+            user.name = document.getElementById('name-input').value || "Anon";
+            let f = document.getElementById('pfp-input').files[0];
+            if(f) {
+                let r = new FileReader();
+                r.onload = e => { user.pfp = e.target.result; startSite(); };
+                r.readAsDataURL(f);
+            } else startSite();
+        }
+
+        function startSite() {
+            document.getElementById('u-pfp').src = user.pfp || '';
+            document.getElementById('u-name').innerText = user.name;
+            let grid = document.getElementById('boards-container'); grid.innerHTML = "";
+            BOARDS.forEach(b => grid.innerHTML += `<div class="board-card" onclick="openBoard('${b}')">/${b.toLowerCase()}/</div>`);
+            showScreen('main-site');
+        }
+
+        function openBoard(b) {
+            currentBoard = b;
+            document.getElementById('b-title').innerText = "/" + b.toLowerCase() + "/";
+            showScreen('forum-view');
+            loadPosts();
+        }
+
+        async function createPost() {
+            const btn = document.getElementById('btn-postar');
+            const txt = document.getElementById('p-text').value;
+            const file = document.getElementById('p-file').files[0];
+            if(!txt && !file) return;
+            btn.disabled = true;
+            let post = { board: currentBoard, author: user.name, text: txt, media: null, mediaType: "", up: 0, down: 0, comments: [] };
+            if(file) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => { post.media = reader.result; post.mediaType = file.type; saveToDB(post); };
+            } else saveToDB(post);
+        }
+
+        function saveToDB(p) {
+            let tx = db.transaction(["posts"], "readwrite");
+            tx.objectStore("posts").add(p).onsuccess = () => {
+                document.getElementById('btn-postar').disabled = false;
+                document.getElementById('p-text').value = "";
+                document.getElementById('p-file').value = "";
+                loadPosts();
+            };
+        }
+
+        function loadPosts() {
+            let feed = document.getElementById('feed'); feed.innerHTML = "";
+            db.transaction(["posts"], "readonly").objectStore("posts").openCursor().onsuccess = e => {
+                let cursor = e.target.result;
+                if(cursor) {
+                    let p = cursor.value;
+                    if(p.board === currentBoard) {
+                        let media = p.media ? (p.mediaType.includes('video') ? `<video src="${p.media}" controls></video>` : `<img src="${p.media}">`) : "";
+                        feed.insertAdjacentHTML('afterbegin', `
+                            <div class="post">
+                                <span class="author-name">${p.author}</span>
+                                <p>${p.text}</p>${media}
+                                <div class="interaction-bar">
+                                    <button class="btn-int" onclick="vote(${p.id}, 'up')">👍 ${p.up}</button>
+                                    <button class="btn-int" onclick="vote(${p.id}, 'down')">👎 ${p.down}</button>
+                                    <button class="btn-int" onclick="toggleComments(${p.id})">💬 Comentários (${p.comments.length})</button>
+                                </div>
+                                <div id="c-${p.id}" class="comment-section" style="display:none">
+                                    <div id="l-${p.id}">
+                                        ${p.comments.map(c => `<div class="comment-item"><b>${c.u}</b>: ${c.t}${c.img ? `<img src="${c.img}" class="comment-img">` : ''}</div>`).join('')}
+                                    </div>
+                                    <div class="comment-input-area">
+                                        <input type="text" id="i-${p.id}" placeholder="Escreva...">
+                                        <label style="font-size: 0.7em;">Foto: <input type="file" id="f-${p.id}" accept="image/*"></label>
+                                        <button onclick="addComment(${p.id})">ENVIAR</button>
+                                    </div>
+                                </div>
+                            </div>`);
+                    }
+                    cursor.continue();
+                }
+            };
+        }
+
+        function toggleComments(id) { let el = document.getElementById('c-'+id); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
+
+        async function addComment(id) {
+            let val = document.getElementById('i-'+id).value;
+            let file = document.getElementById('f-'+id).files[0];
+            if(!val && !file) return;
+            let commentData = { u: user.name, t: val, img: null };
+            if(file) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => { commentData.img = reader.result; processComment(id, commentData); };
+            } else { processComment(id, commentData); }
+        }
+
+        function processComment(id, commentData) {
+            let store = db.transaction(["posts"], "readwrite").objectStore("posts");
+            store.get(id).onsuccess = e => {
+                let p = e.target.result; p.comments.push(commentData);
+                store.put(p).onsuccess = loadPosts;
+            };
+        }
+
+        function vote(id, type) {
+            let store = db.transaction(["posts"], "readwrite").objectStore("posts");
+            store.get(id).onsuccess = e => {
+                let p = e.target.result;
+                if(type === 'up') { p.up++; user.likes++; } else p.down++;
+                store.put(p).onsuccess = () => { loadPosts(); document.getElementById('u-likes').innerText = "Likes: " + user.likes; };
+            };
+        }
+    </script>
+</body>
+</html>
